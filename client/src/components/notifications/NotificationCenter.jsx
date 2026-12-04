@@ -15,6 +15,7 @@ const iconButton =
 export default function NotificationCenter() {
   const navigate = useNavigate()
   const containerRef = useRef(null)
+  const triggerRef = useRef(null)
   const mountedRef = useRef(true)
   const [open, setOpen] = useState(false)
   const [unread, setUnread] = useState(0)
@@ -33,6 +34,11 @@ export default function NotificationCenter() {
     } catch {
       // Notifications are non-critical chrome; a failure must not break the layout.
     }
+  }, [])
+
+  const closeAndFocus = useCallback(() => {
+    setOpen(false)
+    triggerRef.current?.focus()
   }, [])
 
   useEffect(() => {
@@ -61,7 +67,7 @@ export default function NotificationCenter() {
       if (!containerRef.current?.contains(event.target)) setOpen(false)
     }
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') setOpen(false)
+      if (event.key === 'Escape') closeAndFocus()
     }
     document.addEventListener('mousedown', onPointerDown)
     document.addEventListener('keydown', onKeyDown)
@@ -69,7 +75,7 @@ export default function NotificationCenter() {
       document.removeEventListener('mousedown', onPointerDown)
       document.removeEventListener('keydown', onKeyDown)
     }
-  }, [open])
+  }, [closeAndFocus, open])
 
   const markOne = async (item) => {
     if (item.readAt) return
@@ -113,6 +119,7 @@ export default function NotificationCenter() {
   return (
     <div ref={containerRef} className="relative">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-label={unread ? `Notifications, ${unread} unread` : 'Notifications'}
@@ -169,7 +176,7 @@ export default function NotificationCenter() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setOpen(false)}
+                  onClick={closeAndFocus}
                   aria-label="Close notifications"
                   className={iconButton}
                 >
