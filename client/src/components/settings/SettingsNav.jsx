@@ -10,6 +10,7 @@ export default function SettingsNav({ active, onSelect }) {
             key={tab.id}
             type="button"
             onClick={() => onSelect(tab.id)}
+            aria-pressed={active === tab.id}
             className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-semibold transition ${
               active === tab.id
                 ? 'border-slate-950 bg-slate-950 text-white'
