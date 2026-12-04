@@ -27,6 +27,8 @@ export default function Dropdown({ trigger, items = [], align = 'right', classNa
       <AnimatePresence>
         {open ? (
           <motion.div
+            role="menu"
+            aria-orientation="vertical"
             initial={{ opacity: 0, y: -6, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
@@ -35,11 +37,12 @@ export default function Dropdown({ trigger, items = [], align = 'right', classNa
           >
             {items.map((item, index) =>
               item.divider ? (
-                <div key={`divider-${index}`} className="my-1.5 h-px bg-slate-100" />
+                <div key={`divider-${index}`} role="separator" className="my-1.5 h-px bg-slate-100" />
               ) : (
                 <button
                   key={item.label}
                   type="button"
+                  role="menuitem"
                   onClick={() => {
                     setOpen(false)
                     item.onClick?.()
