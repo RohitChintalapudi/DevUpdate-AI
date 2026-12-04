@@ -18,6 +18,8 @@ export default function Toast({ toast, onDismiss }) {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.97 }}
           role="status"
+          aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
+          aria-atomic="true"
           className="fixed right-4 bottom-4 z-200 flex max-w-[calc(100vw-2rem)] items-start gap-3 rounded-xl border border-line bg-elevated/95 px-4 py-3 shadow-[0_24px_70px_-20px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:right-6 sm:bottom-6"
         >
           <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-white/[0.03] ${variant.className}`}>
