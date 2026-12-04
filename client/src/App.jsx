@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import LoadingSpinner from './components/common/LoadingSpinner'
 import DashboardLayout from './layouts/DashboardLayout'
@@ -56,7 +57,47 @@ function LandingRoute() {
   return <Landing />
 }
 
+const routeTitles = {
+  '/': 'Dependency Intelligence',
+  '/login': 'Sign in',
+  '/signup': 'Create account',
+  '/forgot-password': 'Reset password',
+  '/dashboard': 'Overview',
+  '/dashboard/repositories': 'Repositories',
+  '/dashboard/dependencies': 'Dependencies',
+  '/dashboard/intelligence': 'Update intelligence',
+  '/dashboard/updates': 'Dependency updates',
+  '/dashboard/vulnerabilities': 'Vulnerabilities',
+  '/dashboard/radar': 'Release radar',
+  '/dashboard/ai': 'AI overview',
+  '/dashboard/ai/research': 'Research library',
+  '/dashboard/ai/chat': 'Repository chat',
+  '/dashboard/recommendations': 'Recommendations',
+  '/dashboard/memory': 'Memento',
+  '/dashboard/history': 'History',
+  '/dashboard/feedback': 'Feedback',
+  '/dashboard/notifications': 'Notifications',
+  '/dashboard/reports': 'Reports',
+  '/dashboard/settings': 'Settings',
+}
+
+function titleForPath(pathname) {
+  if (routeTitles[pathname]) return routeTitles[pathname]
+  if (pathname.startsWith('/dashboard/repositories/')) return 'Repository details'
+  if (pathname.startsWith('/dashboard/updates/repository/')) return 'Repository update details'
+  if (pathname.startsWith('/dashboard/updates/')) return 'Update details'
+  if (pathname.startsWith('/dashboard/ai/analysis/')) return 'AI analysis'
+  if (pathname.startsWith('/dashboard/')) return 'Dashboard'
+  return 'Page not found'
+}
+
 export default function App() {
+  const location = useLocation()
+
+  useEffect(() => {
+    document.title = `${titleForPath(location.pathname)} · DevUpdate AI`
+  }, [location.pathname])
+
   return (
     <Routes>
       <Route path="/" element={<LandingRoute />} />
