@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { LuX } from 'react-icons/lu'
 export default function Modal({
@@ -10,17 +10,24 @@ export default function Modal({
   footer,
   size = 'md',
 }) {
+  const titleId = useId()
+  const descriptionId = useId()
+  const dialogRef = useRef(null)
+
   useEffect(() => {
     if (!open) return undefined
+    const previouslyFocused = document.activeElement
     const onKeyDown = (event) => {
       if (event.key === 'Escape') onClose?.()
     }
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    dialogRef.current?.focus()
     window.addEventListener('keydown', onKeyDown)
     return () => {
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKeyDown)
+      if (previouslyFocused instanceof HTMLElement) previouslyFocused.focus()
     }
   }, [open, onClose])
 
@@ -38,9 +45,13 @@ export default function Modal({
             onClick={onClose}
           />
           <motion.div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
-            aria-label={title}
+            aria-labelledby={title ? titleId : undefined}
+            aria-describedby={description ? descriptionId : undefined}
+            aria-label={title ? undefined : 'Dialog'}
+            tabIndex={-1}
             initial={{ opacity: 0, y: 18, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
@@ -49,8 +60,16 @@ export default function Modal({
           >
             <div className="relative flex items-start justify-between gap-4">
               <div>
-                {title ? <h3 className="text-lg font-bold text-slate-950">{title}</h3> : null}
-                {description ? <p className="mt-1 text-sm text-slate-600">{description}</p> : null}
+                {title ? (
+                  <h3 id={titleId} className="text-lg font-bold text-slate-950">
+                    {title}
+                  </h3>
+                ) : null}
+                {description ? (
+                  <p id={descriptionId} className="mt-1 text-sm text-slate-600">
+                    {description}
+                  </p>
+                ) : null}
               </div>
               <button
                 type="button"

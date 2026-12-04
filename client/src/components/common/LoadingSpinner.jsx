@@ -6,12 +6,16 @@ export default function LoadingSpinner({ size = 'md', label = '', className = ''
   }
 
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`} role="status">
+    <span
+      className={`inline-flex items-center gap-2.5 ${className}`}
+      role="status"
+      aria-label={label || 'Loading'}
+    >
       <span
         className={`${dimensions[size] ?? dimensions.md} animate-spin rounded-full border-white/20 border-t-brandlight`}
+        aria-hidden="true"
       />
       {label ? <span className="text-sm text-subtle">{label}</span> : null}
-      <span className="sr-only">Loading</span>
     </span>
   )
 }
