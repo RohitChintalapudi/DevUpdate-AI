@@ -636,6 +636,7 @@ export default function Settings() {
                             src={githubStatus.profile.avatarUrl}
                             alt=""
                             referrerPolicy="no-referrer"
+                            decoding="async"
                             className="h-11 w-11 rounded-xl border border-slate-200 object-cover"
                           />
                         ) : (

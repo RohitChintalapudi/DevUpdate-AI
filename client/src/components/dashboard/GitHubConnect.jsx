@@ -73,6 +73,8 @@ export default function GitHubConnect({
                   <img
                     src={status.profile.avatarUrl}
                     alt=""
+                    referrerPolicy="no-referrer"
+                    decoding="async"
                     className="h-8 w-8 rounded-full border border-white/10 object-cover"
                   />
                 ) : null}
