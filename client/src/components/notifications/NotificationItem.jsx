@@ -80,9 +80,12 @@ export default function NotificationItem({
         <p className="mt-1.5 text-[13px] leading-relaxed text-subtle">{notification.message}</p>
 
         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-muted">
-          <span title={notification.createdAt ? new Date(notification.createdAt).toLocaleString() : undefined}>
+          <time
+            dateTime={notification.createdAt || undefined}
+            title={notification.createdAt ? new Date(notification.createdAt).toLocaleString() : undefined}
+          >
             {relativeTime}
-          </span>
+          </time>
           {repositoryName ? (
             <Link to={`/dashboard/repositories/${notification.repositoryId}`} className="truncate transition hover:text-sky-700">
               {repositoryName}
