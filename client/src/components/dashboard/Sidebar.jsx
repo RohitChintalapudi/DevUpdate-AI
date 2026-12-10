@@ -215,6 +215,7 @@ function SidebarContent({
         <NavLink
           to="/dashboard/settings"
           onClick={onNavigate}
+          aria-label="Settings"
           className={[
             'group relative flex h-10 items-center rounded-xl text-[13px] font-medium transition-all duration-200 outline-none focus-visible:ring-2 focus-visible:ring-brandlight focus-visible:ring-offset-2',
             collapsed ? 'justify-center px-0' : 'gap-3 px-3.5',
@@ -248,6 +249,8 @@ function SidebarContent({
         <button
           type="button"
           onClick={onOpenHelp}
+          aria-label="Help & Support"
+          title="Help & Support"
           className={[
             'group relative flex h-10 w-full items-center rounded-xl text-[13px] font-medium transition-all duration-200 text-subtle hover:bg-white/[0.04] hover:text-ink outline-none focus-visible:ring-2 focus-visible:ring-brandlight focus-visible:ring-offset-2',
             collapsed ? 'justify-center px-0' : 'gap-3 px-3.5',
