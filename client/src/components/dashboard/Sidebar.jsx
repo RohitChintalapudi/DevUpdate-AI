@@ -331,6 +331,7 @@ export default function Sidebar({
         initial={false}
         animate={{ width: collapsed ? 72 : 240 }}
         transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        aria-label="Primary sidebar"
         className="fixed inset-y-0 left-0 z-40 hidden border-r border-line lg:block"
         style={{ width: collapsed ? 72 : 240 }}
       >
@@ -359,6 +360,7 @@ export default function Sidebar({
           <div className="fixed inset-0 z-60 lg:hidden">
             <motion.div
               className="absolute inset-0 bg-canvas/80 backdrop-blur-sm"
+              aria-hidden="true"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -369,6 +371,7 @@ export default function Sidebar({
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              aria-label="Mobile navigation"
               className="relative h-full w-[260px] max-w-[85vw] border-r border-line shadow-2xl"
             >
               <button
