@@ -22,6 +22,12 @@ export default function DashboardLayout() {
 
   return (
     <div data-surface="app" className="min-h-screen bg-canvas text-ink font-sans antialiased">
+      <a
+        href="#dashboard-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-100 focus:rounded-lg focus:bg-slate-950 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:outline-none focus:ring-2 focus:ring-sky-400"
+      >
+        Skip to content
+      </a>
       <div className="pointer-events-none fixed inset-0 grid-bg opacity-70" />
       <LogoutConfirmModal
         open={logoutConfirmOpen}
@@ -45,6 +51,8 @@ export default function DashboardLayout() {
         <AnimatePresence mode="wait">
           <motion.main
             key={location.pathname}
+            id="dashboard-main"
+            tabIndex={-1}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
