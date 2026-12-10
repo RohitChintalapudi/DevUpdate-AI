@@ -74,6 +74,7 @@ export default function Topbar({ onOpenMobileNav, onOpenLogout }) {
       </div>
 
       <form
+        role="search"
         className="relative ml-auto hidden w-full max-w-[300px] sm:block"
         onSubmit={(event) => {
           event.preventDefault()
@@ -82,10 +83,15 @@ export default function Topbar({ onOpenMobileNav, onOpenLogout }) {
       >
         <LuSearch className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
         <input
+          type="search"
+          name="dependency-search"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder="Search packages..."
           aria-label="Search dependencies"
+          autoComplete="off"
+          spellCheck={false}
+          enterKeyHint="search"
           className="h-9 w-full rounded-xl border border-line bg-elevated pr-3 pl-9 text-[13px] text-ink outline-none transition placeholder:text-muted hover:border-brandlight/40 focus:bg-card focus:border-brandlight focus:ring-4 focus:ring-brandlight/10"
         />
       </form>
