@@ -71,9 +71,9 @@ export default function Footer() {
           {/* Columns */}
           {columns.map((column) => (
             <div key={column.title}>
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 {column.title}
-              </p>
+              </h2>
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
