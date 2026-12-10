@@ -74,6 +74,7 @@ export default function GitHubConnect({
                     src={status.profile.avatarUrl}
                     alt=""
                     referrerPolicy="no-referrer"
+                    loading="lazy"
                     decoding="async"
                     className="h-8 w-8 rounded-full border border-white/10 object-cover"
                   />
