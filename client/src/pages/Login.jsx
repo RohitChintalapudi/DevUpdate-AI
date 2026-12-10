@@ -89,6 +89,8 @@ export default function Login() {
           label="Email address"
           type="email"
           autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
           placeholder="you@company.com"
           icon={LuMail}
           value={form.email}

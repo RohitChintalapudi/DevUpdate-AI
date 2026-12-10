@@ -66,6 +66,8 @@ export default function ForgotPassword() {
           label="Email address"
           type="email"
           autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
           placeholder="you@company.com"
           icon={LuMail}
           value={email}
