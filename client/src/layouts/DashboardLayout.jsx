@@ -28,7 +28,7 @@ export default function DashboardLayout() {
       >
         Skip to content
       </a>
-      <div className="pointer-events-none fixed inset-0 grid-bg opacity-70" />
+      <div className="pointer-events-none fixed inset-0 grid-bg opacity-70" aria-hidden="true" />
       <LogoutConfirmModal
         open={logoutConfirmOpen}
         onClose={() => setLogoutConfirmOpen(false)}
