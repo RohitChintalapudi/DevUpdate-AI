@@ -46,6 +46,7 @@ const columns = [
 
 export default function Footer() {
   const [modalTitle, setModalTitle] = useState('')
+  const year = new Date().getFullYear()
 
   return (
     <footer className="relative border-t border-slate-200/80 bg-surface">
@@ -108,7 +109,7 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="mt-14 flex flex-col gap-3 border-t border-slate-200/60 pt-7 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 DevUpdate AI. All rights reserved.</p>
+          <p>© {year} DevUpdate AI. All rights reserved.</p>
           <p className="font-medium text-slate-700">Built for developers. Driven by intelligence.</p>
         </div>
       </div>
