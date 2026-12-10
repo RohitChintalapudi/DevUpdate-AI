@@ -13,6 +13,7 @@ const routeNames = {
   '/dashboard/intelligence': 'Update Intelligence',
   '/dashboard/updates': 'Dependency Updates',
   '/dashboard/vulnerabilities': 'Vulnerabilities',
+  '/dashboard/radar': 'Release Radar',
   '/dashboard/ai': 'AI Overview',
   '/dashboard/ai/research': 'Research Library',
   '/dashboard/ai/chat': 'Repository Chat',
