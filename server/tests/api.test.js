@@ -59,6 +59,13 @@ test('invalid state-changing requests are rejected by CSRF middleware', async ()
   const response = await request(app).post('/api/repositories/sync')
   assert.equal(response.status, 403)
   assert.match(response.body.message, /CSRF/i)
+
+  const mismatched = await request(app)
+    .post('/api/repositories/sync')
+    .set('Cookie', ['csrfToken=test-csrf-token'])
+    .set('X-CSRF-Token', 'different-length-token')
+  assert.equal(mismatched.status, 403)
+  assert.match(mismatched.body.message, /CSRF/i)
 })
 
 test('GitHub callback rejects missing or mismatched state without creating a connection', async () => {

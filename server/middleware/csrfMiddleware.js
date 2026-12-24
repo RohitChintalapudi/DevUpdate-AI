@@ -18,9 +18,16 @@ export const verifyCsrf = (req, res, next) => {
 
   const cookieToken = req.cookies?.csrfToken
   const headerToken = req.get('X-CSRF-Token')
+  const csrfError = new AppError('CSRF token missing or invalid. Refresh the page and try again.', 403)
 
-  if (!cookieToken || !headerToken || cookieToken !== headerToken) {
-    return next(new AppError('CSRF token missing or invalid. Refresh the page and try again.', 403))
+  if (typeof cookieToken !== 'string' || typeof headerToken !== 'string' || !cookieToken || !headerToken) {
+    return next(csrfError)
+  }
+
+  const cookieBuffer = Buffer.from(cookieToken)
+  const headerBuffer = Buffer.from(headerToken)
+  if (cookieBuffer.length !== headerBuffer.length || !crypto.timingSafeEqual(cookieBuffer, headerBuffer)) {
+    return next(csrfError)
   }
   return next()
 }
