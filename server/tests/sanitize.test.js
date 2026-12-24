@@ -41,6 +41,21 @@ test('mapLimit preserves input order and never exceeds the concurrency limit', a
   assert.equal(peak, 2)
 })
 
+test('mapLimit falls back to one worker when concurrency is invalid', async () => {
+  let active = 0
+  let peak = 0
+  const results = await mapLimit([1, 2, 3], 0, async (value) => {
+    active += 1
+    peak = Math.max(peak, active)
+    await new Promise((resolve) => setTimeout(resolve, 1))
+    active -= 1
+    return value * 2
+  })
+
+  assert.deepEqual(results, [2, 4, 6])
+  assert.equal(peak, 1)
+})
+
 test('mapLimit rejects as soon as a worker fails', async () => {
   await assert.rejects(
     mapLimit([1, 2, 3], 2, async (value) => {

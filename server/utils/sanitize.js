@@ -39,6 +39,7 @@ export function sanitizeError(error) {
 
 export function mapLimit(items, limit, worker) {
   return new Promise((resolve, reject) => {
+    const concurrency = Math.max(1, Math.floor(Number(limit)) || 1)
     const results = new Array(items.length)
     let next = 0
     let running = 0
@@ -70,7 +71,7 @@ export function mapLimit(items, limit, worker) {
         })
     }
 
-    for (let i = 0; i < Math.min(limit, items.length); i += 1) runNext()
+    for (let i = 0; i < Math.min(concurrency, items.length); i += 1) runNext()
   })
 }
 
