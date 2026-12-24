@@ -22,8 +22,10 @@ test('sanitizePath normalizes separators and rejects unsafe paths', () => {
   assert.equal(sanitizePath('a'.repeat(2001)), '')
 })
 
-test('sanitizeError redacts GitHub tokens', () => {
+test('sanitizeError redacts provider tokens and credential assignments', () => {
   assert.equal(sanitizeError(new Error('failed with ghp_abc123XYZ and ghs_def456')), 'failed with [redacted] and [redacted]')
+  const redacted = sanitizeError(new Error('sk-abcdefghijklmnop1234 github_pat_abc123DEF456 api_key=secret123 password: hunter2'))
+  assert.equal(redacted, '[redacted] [redacted] api_key=[redacted] password=[redacted]')
 })
 
 test('mapLimit preserves input order and never exceeds the concurrency limit', async () => {

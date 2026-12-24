@@ -34,7 +34,12 @@ export function optionalObjectId(value, label = 'id') {
 
 export function sanitizeError(error) {
   const message = sanitizeText(error?.message || 'Unknown error', 300)
-  return message.replace(/ghp_[A-Za-z0-9]+|ghs_[A-Za-z0-9]+/g, '[redacted]')
+  return message
+    .replace(
+      /gh[pousr]_[A-Za-z0-9]+|github_pat_[A-Za-z0-9_]+|sk-[A-Za-z0-9_-]{16,}|pcsk_[A-Za-z0-9_-]{16,}|gsk_[A-Za-z0-9]{16,}/g,
+      '[redacted]',
+    )
+    .replace(/(api[_-]?key|password)\s*[:=]\s*['"]?[^'"\s,}]+/gi, '$1=[redacted]')
 }
 
 export function mapLimit(items, limit, worker) {
