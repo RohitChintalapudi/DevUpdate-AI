@@ -29,10 +29,22 @@ import {
 test('research URL safety blocks private, non-HTTP, credential and out-of-domain URLs', async () => {
   assert.equal(isPrivateAddress('10.1.2.3'), true)
   assert.equal(isPrivateAddress('169.254.169.254'), true)
+  assert.equal(isPrivateAddress('::ffff:127.0.0.1'), true)
+  assert.equal(isPrivateAddress('::ffff:7f00:1'), true)
+  assert.equal(isPrivateAddress('fc00::1'), true)
+  assert.equal(isPrivateAddress('fd00::1'), true)
   assert.equal(isPrivateAddress('8.8.8.8'), false)
 
   await assert.rejects(
     () => assertSafeExternalUrl('http://127.0.0.1/admin'),
+    /Private and local research URLs are blocked/,
+  )
+  await assert.rejects(
+    () => assertSafeExternalUrl('http://[::ffff:127.0.0.1]/admin'),
+    /Private and local research URLs are blocked/,
+  )
+  await assert.rejects(
+    () => assertSafeExternalUrl('http://[fc00::1]/admin'),
     /Private and local research URLs are blocked/,
   )
   await assert.rejects(

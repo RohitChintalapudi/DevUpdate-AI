@@ -3,6 +3,7 @@ import test from 'node:test'
 import {
   filterUpdates,
   formatDate,
+  getCanonicalUpdateStatus,
   paginate,
   securityStatusLabel,
   sortUpdates,
@@ -58,6 +59,15 @@ test('pagination returns the requested slice and metadata', () => {
   assert.equal(pageTwo.pagination.page, 2)
   assert.equal(pageTwo.pagination.total, 3)
   assert.equal(pageTwo.pagination.pages, 2)
+})
+
+test('canonical status preserves legacy risk statuses', () => {
+  assert.equal(getCanonicalUpdateStatus('YANKED'), 'OUTDATED')
+  assert.equal(getCanonicalUpdateStatus('DEPRECATED'), 'UPDATE_AVAILABLE')
+  assert.equal(getCanonicalUpdateStatus('SECURITY_RISK'), 'UPDATE_AVAILABLE')
+  assert.equal(getCanonicalUpdateStatus('NO_STABLE_RELEASE'), 'UP_TO_DATE')
+  assert.equal(getCanonicalUpdateStatus('REGISTRY_ERROR'), 'UP_TO_DATE')
+  assert.equal(getCanonicalUpdateStatus(null), 'UP_TO_DATE')
 })
 
 test('formatters degrade gracefully and labels are explicit', () => {

@@ -34,11 +34,17 @@ export function optionalObjectId(value, label = 'id') {
 
 export function sanitizeError(error) {
   const message = sanitizeText(error?.message || 'Unknown error', 300)
-  return message.replace(/ghp_[A-Za-z0-9]+|ghs_[A-Za-z0-9]+/g, '[redacted]')
+  return message
+    .replace(
+      /gh[pousr]_[A-Za-z0-9]+|github_pat_[A-Za-z0-9_]+|sk-[A-Za-z0-9_-]{16,}|pcsk_[A-Za-z0-9_-]{16,}|gsk_[A-Za-z0-9]{16,}/g,
+      '[redacted]',
+    )
+    .replace(/(api[_-]?key|password)\s*[:=]\s*['"]?[^'"\s,}]+/gi, '$1=[redacted]')
 }
 
 export function mapLimit(items, limit, worker) {
   return new Promise((resolve, reject) => {
+    const concurrency = Math.max(1, Math.floor(Number(limit)) || 1)
     const results = new Array(items.length)
     let next = 0
     let running = 0
@@ -70,7 +76,7 @@ export function mapLimit(items, limit, worker) {
         })
     }
 
-    for (let i = 0; i < Math.min(limit, items.length); i += 1) runNext()
+    for (let i = 0; i < Math.min(concurrency, items.length); i += 1) runNext()
   })
 }
 

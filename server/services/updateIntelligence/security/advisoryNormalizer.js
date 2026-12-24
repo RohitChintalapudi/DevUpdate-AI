@@ -92,9 +92,15 @@ export function normalizeAdvisory(vuln) {
     affectedRanges: affectedRanges.slice(0, 8),
     fixedVersions: extractFixedVersions(vuln),
     references,
-    publishedAt: vuln.published ? new Date(vuln.published).toISOString() : null,
-    modifiedAt: vuln.modified ? new Date(vuln.modified).toISOString() : null,
+    publishedAt: safeIsoDate(vuln.published),
+    modifiedAt: safeIsoDate(vuln.modified),
   }
+}
+
+function safeIsoDate(value) {
+  if (!value) return null
+  const parsed = new Date(value)
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString()
 }
 
 export function normalizeAdvisories(vulns) {

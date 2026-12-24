@@ -22,8 +22,10 @@ test('sanitizePath normalizes separators and rejects unsafe paths', () => {
   assert.equal(sanitizePath('a'.repeat(2001)), '')
 })
 
-test('sanitizeError redacts GitHub tokens', () => {
+test('sanitizeError redacts provider tokens and credential assignments', () => {
   assert.equal(sanitizeError(new Error('failed with ghp_abc123XYZ and ghs_def456')), 'failed with [redacted] and [redacted]')
+  const redacted = sanitizeError(new Error('sk-abcdefghijklmnop1234 github_pat_abc123DEF456 api_key=secret123 password: hunter2'))
+  assert.equal(redacted, '[redacted] [redacted] api_key=[redacted] password=[redacted]')
 })
 
 test('mapLimit preserves input order and never exceeds the concurrency limit', async () => {
@@ -39,6 +41,21 @@ test('mapLimit preserves input order and never exceeds the concurrency limit', a
 
   assert.deepEqual(results, [0, 10, 20, 30])
   assert.equal(peak, 2)
+})
+
+test('mapLimit falls back to one worker when concurrency is invalid', async () => {
+  let active = 0
+  let peak = 0
+  const results = await mapLimit([1, 2, 3], 0, async (value) => {
+    active += 1
+    peak = Math.max(peak, active)
+    await new Promise((resolve) => setTimeout(resolve, 1))
+    active -= 1
+    return value * 2
+  })
+
+  assert.deepEqual(results, [2, 4, 6])
+  assert.equal(peak, 1)
 })
 
 test('mapLimit rejects as soon as a worker fails', async () => {

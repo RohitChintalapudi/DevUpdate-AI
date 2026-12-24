@@ -74,7 +74,7 @@ export async function requestWithRetry(url, options = {}) {
       }
 
       const text = await response.text()
-      if (text.length > maxBytes) {
+      if (Buffer.byteLength(text, 'utf8') > maxBytes) {
         throw new AppError(`${label} returned a response that is too large.`, 502)
       }
 
