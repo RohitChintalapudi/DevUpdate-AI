@@ -36,11 +36,23 @@ function isPrivateIpv4(address) {
 }
 
 function isPrivateIpv6(address) {
-  const normalized = String(address || '').toLowerCase().split('%')[0]
+  const normalized = String(address || '').toLowerCase().replace(/^\[|\]$/g, '').split('%')[0]
   if (!net.isIPv6(normalized)) return false
-  if (normalized === '::1' || normalized === '::' || normalized.startsWith('fe80:')) return true
-  const match = normalized.match(/^fd[0-9a-f]{2}:/i)
-  return Boolean(match)
+
+  const mapped = normalized.match(/^::ffff:([0-9a-f]{1,4}:[0-9a-f]{1,4}|(?:\d{1,3}\.){3}\d{1,3})$/i)
+  if (mapped) {
+    const tail = mapped[1]
+    if (tail.includes('.')) return isPrivateIpv4(tail)
+    const [high, low] = tail.split(':').map((part) => parseInt(part, 16))
+    return isPrivateIpv4(`${(high >> 8) & 255}.${high & 255}.${(low >> 8) & 255}.${low & 255}`)
+  }
+
+  return (
+    normalized === '::1'
+    || normalized === '::'
+    || normalized.startsWith('fe80:')
+    || /^f[cd][0-9a-f]{2}:/.test(normalized)
+  )
 }
 
 export function isPrivateAddress(address) {
