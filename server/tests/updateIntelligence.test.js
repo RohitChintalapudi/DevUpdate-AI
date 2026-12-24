@@ -9,7 +9,7 @@ process.env.OSV_API_BASE_URL = 'https://osv.test'
 const { fetchNpmMetadata } = await import('../services/updateIntelligence/registries/npmRegistry.js')
 const { fetchPyPIMetadata } = await import('../services/updateIntelligence/registries/pypiRegistry.js')
 const { queryAdvisories, safelyQueryAdvisories } = await import('../services/updateIntelligence/security/osvService.js')
-const { securityStatusFor } = await import('../services/updateIntelligence/security/advisoryNormalizer.js')
+const { normalizeAdvisories, securityStatusFor } = await import('../services/updateIntelligence/security/advisoryNormalizer.js')
 const { clearRegistryCache } = await import('../services/updateIntelligence/cache/registryCache.js')
 const { resetRateLimiters } = await import('../services/updateIntelligence/cache/registryRateLimiter.js')
 const { requestWithRetry } = await import('../utils/updateHttp.js')
@@ -176,6 +176,18 @@ test('OSV matches advisories only for the queried package version', async () => 
   } finally {
     restore()
   }
+})
+
+test('malformed advisory dates are ignored without dropping other advisories', () => {
+  const normalized = normalizeAdvisories([
+    advisory({ published: 'not-a-date', modified: 'also-invalid' }),
+    advisory({ id: 'GHSA-test-0000-0001', published: '2024-03-01T00:00:00Z' }),
+  ])
+
+  assert.equal(normalized.length, 2)
+  assert.equal(normalized[0].publishedAt, null)
+  assert.equal(normalized[0].modifiedAt, null)
+  assert.equal(normalized[1].publishedAt, '2024-03-01T00:00:00.000Z')
 })
 
 test('empty OSV result is safe only when the query succeeded', async () => {
