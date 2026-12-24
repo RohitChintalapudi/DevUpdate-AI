@@ -16,12 +16,14 @@ export function getCanonicalUpdateStatus(update) {
   const updateType = typeof update === 'object' ? update.updateType : null
   const updateAvailable = typeof update === 'object' ? update.updateAvailable : false
 
-  if (status === 'OUTDATED' || updateType === 'MAJOR') {
+  if (status === 'OUTDATED' || status === 'YANKED' || updateType === 'MAJOR') {
     return 'OUTDATED'
   }
   if (
     status === 'UPDATE_AVAILABLE' ||
     status === 'NEEDS_UPGRADE' ||
+    status === 'DEPRECATED' ||
+    status === 'SECURITY_RISK' ||
     updateAvailable ||
     updateType === 'MINOR' ||
     updateType === 'PATCH'
