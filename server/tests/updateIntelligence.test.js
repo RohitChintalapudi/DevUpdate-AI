@@ -12,6 +12,7 @@ const { queryAdvisories, safelyQueryAdvisories } = await import('../services/upd
 const { securityStatusFor } = await import('../services/updateIntelligence/security/advisoryNormalizer.js')
 const { clearRegistryCache } = await import('../services/updateIntelligence/cache/registryCache.js')
 const { resetRateLimiters } = await import('../services/updateIntelligence/cache/registryRateLimiter.js')
+const { requestWithRetry } = await import('../utils/updateHttp.js')
 
 function fakeResponse({ status = 200, body = '', headers = {} } = {}) {
   const values = new Map(Object.entries(headers).map(([key, value]) => [key.toLowerCase(), value]))
@@ -85,6 +86,18 @@ test('package not found is preserved as a 404', async () => {
     await assert.rejects(
       () => fetchNpmMetadata({ packageName: 'demo-pkg-missing' }),
       (error) => error.statusCode === 404 && /not found/i.test(error.message),
+    )
+  } finally {
+    restore()
+  }
+})
+
+test('response size limit counts UTF-8 bytes rather than characters', async () => {
+  const restore = withFetch(async () => fakeResponse({ body: 'ééé' }))
+  try {
+    await assert.rejects(
+      () => requestWithRetry('https://registry.test/size', { maxBytes: 5, retries: 0 }),
+      (error) => error.statusCode === 502 && /too large/i.test(error.message),
     )
   } finally {
     restore()
