@@ -33,6 +33,10 @@ test('Python PEP 440 ordering is not treated as npm semver', () => {
   assert.equal(compareVersions('1.9.0', '1.10.0', 'pypi'), -1)
   assert.equal(determineUpdateType('1.9.0', '1.10.0', 'pypi'), 'MINOR')
   assert.equal(isStableVersion('1.0.0rc1', 'pypi'), false)
+  assert.equal(compareVersions('1.0a1', '1.0a2', 'pypi'), -1)
+  assert.equal(compareVersions('1.0b2', '1.0b1', 'pypi'), 1)
+  assert.equal(compareVersions('1.0a2', '1.0b1', 'pypi'), -1)
+  assert.equal(compareVersions('1.0rc1', '1.0rc2', 'pypi'), -1)
 })
 
 test('Maven style qualifiers use generic comparison', () => {

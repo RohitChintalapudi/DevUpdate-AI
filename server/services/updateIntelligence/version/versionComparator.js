@@ -134,8 +134,8 @@ export function compareVersions(left, right, ecosystem = 'npm') {
     const aStage = stage(a)
     const bStage = stage(b)
     if (aStage !== bStage) return aStage > bStage ? 1 : -1
-    if (aStage === 3 && (a.pre?.number || 0) !== (b.pre?.number || 0)) {
-      return (a.pre?.number || 0) > (b.pre?.number || 0) ? 1 : -1
+    if (aStage > 0 && a.pre && b.pre && (a.pre.number || 0) !== (b.pre.number || 0)) {
+      return (a.pre.number || 0) > (b.pre.number || 0) ? 1 : -1
     }
     if ((a.post || 0) !== (b.post || 0)) return (a.post || 0) > (b.post || 0) ? 1 : -1
     if ((a.dev || 0) !== (b.dev || 0)) return (a.dev || 0) > (b.dev || 0) ? 1 : -1
